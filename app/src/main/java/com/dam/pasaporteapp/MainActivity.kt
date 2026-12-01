@@ -61,7 +61,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        binding.rvPaises.smoothScrollToPosition(0)
+        if (paisAdapter.itemCount > 0) binding.rvPaises.smoothScrollToPosition(0)
     }
 
     private fun initUI() {
