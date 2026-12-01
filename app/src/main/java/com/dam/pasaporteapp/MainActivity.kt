@@ -23,6 +23,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.collect
 import com.dam.pasaporteapp.ui.QuizActivity
+import com.dam.pasaporteapp.settings.PreferenciasPasaporte
+import com.dam.pasaporteapp.ui.AjustesActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,6 +32,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var paisAdapter: PaisAdapter
     private val countryRepository by lazy { CountryRepository(applicationContext) }
 
+    private val preferencias by lazy { PreferenciasPasaporte(applicationContext) }
     private var todosLosPaises: List<Pais>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,6 +51,7 @@ class MainActivity : AppCompatActivity() {
 
         initListeners()
         initRecyclerView()
+        observarColumnas()
         observarVisitados()
         initFiltros()
         cargarPaises()
@@ -67,7 +71,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnAjustes.setOnClickListener {
-            Toast.makeText(this, R.string.nav_ajustes, Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, AjustesActivity::class.java))
         }
     }
 
@@ -81,6 +85,18 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvPaises.layoutManager = GridLayoutManager(this, 2)
         binding.rvPaises.adapter = paisAdapter
+    }
+
+    private fun observarColumnas() {
+        val gestor = binding.rvPaises.layoutManager as GridLayoutManager
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                preferencias.columnas.collect { cantidad ->
+                    gestor.spanCount = cantidad
+                }
+            }
+        }
     }
 
     private fun initFiltros() {

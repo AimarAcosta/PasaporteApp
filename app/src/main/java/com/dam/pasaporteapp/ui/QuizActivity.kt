@@ -16,15 +16,17 @@ import com.dam.pasaporteapp.model.Pais
 import com.dam.pasaporteapp.repository.CountryRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import android.widget.Toast
+import com.dam.pasaporteapp.settings.PreferenciasPasaporte
+import java.io.IOException
 
 class QuizActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityQuizBinding
     private val countryRepository by lazy { CountryRepository(applicationContext) }
 
+    private val preferencias by lazy { PreferenciasPasaporte(applicationContext) }
     private lateinit var botones: List<Button>
-
-
     private var paisesDisponibles: List<Pais> = emptyList()
     private var paisesPartida: List<Pais> = emptyList()
     private var indicePregunta = 0
@@ -176,16 +178,49 @@ class QuizActivity : AppCompatActivity() {
 
     private fun avanzar() {
         if (indicePregunta == paisesPartida.lastIndex) {
-            binding.contenidoQuiz.isVisible = false
-            binding.tvResultadoQuiz.text = getString(
-                R.string.quiz_resultado,
-                aciertos,
-                TOTAL_PREGUNTAS
-            )
-            binding.resultadoQuiz.isVisible = true
+            mostrarResultado()
         } else {
             indicePregunta++
             mostrarPregunta()
+        }
+    }
+
+    private fun mostrarResultado() {
+        binding.contenidoQuiz.isVisible = false
+        binding.tvResultadoQuiz.text = getString(
+            R.string.quiz_resultado,
+            aciertos,
+            TOTAL_PREGUNTAS
+        )
+        binding.tvRecordQuiz.isVisible = false
+        binding.btnRepetirQuiz.isEnabled = false
+        binding.resultadoQuiz.isVisible = true
+
+        lifecycleScope.launch {
+            try {
+                val (record, nuevoRecord) = preferencias.registrarPuntuacion(aciertos)
+
+                binding.tvRecordQuiz.text = getString(
+                    R.string.quiz_record,
+                    record,
+                    TOTAL_PREGUNTAS
+                )
+                binding.tvRecordQuiz.isVisible = true
+
+                if (nuevoRecord) {
+                    Toast.makeText(
+                        this@QuizActivity,
+                        R.string.quiz_nuevo_record,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            } catch (error: IOException) {
+                Log.e("PasaporteApp", "Error al guardar o leer el récord del quiz", error)
+                binding.tvRecordQuiz.setText(R.string.quiz_error_record)
+                binding.tvRecordQuiz.isVisible = true
+            } finally {
+                binding.btnRepetirQuiz.isEnabled = true
+            }
         }
     }
 

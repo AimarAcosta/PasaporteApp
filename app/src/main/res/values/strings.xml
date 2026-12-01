@@ -98,6 +98,15 @@
     <string name="quiz_resultado">Has acertado %1$d de %2$d</string>
     <string name="quiz_repetir">Jugar otra vez</string>
 
+    <string name="quiz_record">Mejor puntuación: %1$d de %2$d</string>
+    <string name="quiz_nuevo_record">¡Nuevo récord!</string>
+    <string name="quiz_error_record">No se ha podido guardar o leer el récord.</string>
+
+    <string name="ajustes_modo_oscuro">Modo oscuro</string>
+    <string name="ajustes_columnas">Columnas de la lista</string>
+    <string name="ajustes_columnas_valor">Columnas de la lista: %1$d</string>
+    <string name="ajustes_error_guardar">No se han podido guardar los ajustes.</string>
+
 
 
 </resources>
