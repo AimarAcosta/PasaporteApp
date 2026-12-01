@@ -1,14 +1,16 @@
 package com.dam.pasaporteapp.model
 
+import com.google.gson.annotations.SerializedName
+
 data class CountryResponse(
-    val alpha2Code: String,
-    val name: String,
-    val capital: String? = null,
-    val region: String? = null,
-    val flags: FlagsResponse? = null
+    @SerializedName("alpha2Code") val alpha2Code: String,
+    @SerializedName("name") val name: String,
+    @SerializedName("capital") val capital: String? = null,
+    @SerializedName("region") val region: String? = null,
+    @SerializedName("flags") val flags: FlagsResponse? = null
 )
 
 data class FlagsResponse(
-    val png: String? = null,
-    val svg: String? = null
+    @SerializedName("png") val png: String? = null,
+    @SerializedName("svg") val svg: String? = null
 )

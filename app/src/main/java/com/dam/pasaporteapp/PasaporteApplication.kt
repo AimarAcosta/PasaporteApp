@@ -2,7 +2,7 @@ package com.dam.pasaporteapp
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
-import com.dam.pasaporteapp.settings.PreferenciasPasaporte
+import com.dam.pasaporteapp.preferences.PreferenciasPasaporte
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -15,7 +15,6 @@ class PasaporteApplication : Application() {
         val activado = runBlocking(Dispatchers.IO) {
             PreferenciasPasaporte(this@PasaporteApplication).modoOscuro.first()
         }
-
         aplicarModoOscuro(activado)
     }
 
@@ -26,7 +25,6 @@ class PasaporteApplication : Application() {
             } else {
                 AppCompatDelegate.MODE_NIGHT_NO
             }
-
             AppCompatDelegate.setDefaultNightMode(modo)
         }
     }

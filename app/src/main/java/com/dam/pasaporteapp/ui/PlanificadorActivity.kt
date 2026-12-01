@@ -4,21 +4,18 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.SeekBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.dam.pasaporteapp.R
 import com.dam.pasaporteapp.databinding.ActivityPlanificadorBinding
 import com.dam.pasaporteapp.model.EstiloViaje
 import com.dam.pasaporteapp.model.PresupuestoViaje
-import java.text.DecimalFormat
-import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 class PlanificadorActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityPlanificadorBinding
+    private lateinit var nombrePais: String
+    private lateinit var regionPais: String
     private val idiomaFormato = Locale.forLanguageTag("es-ES")
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,51 +27,51 @@ class PlanificadorActivity : AppCompatActivity() {
             return
         }
 
-        val region = intent.getStringExtra(EXTRA_REGION).orEmpty()
+        nombrePais = nombre
+        regionPais = intent.getStringExtra(EXTRA_REGION).orEmpty()
 
         binding = ActivityPlanificadorBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { vista, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            vista.setPadding(barras.left, barras.top, barras.right, barras.bottom)
-            insets
-        }
-
-        binding.tvTituloViaje.text = getString(R.string.planificador_titulo, nombre)
-        binding.tvRegionViaje.text = getString(
-            R.string.planificador_region,
-            region.ifBlank { getString(R.string.detalle_sin_datos) },
-            String.format(idiomaFormato, "%.1f", PresupuestoViaje.multiplicador(region))
-        )
-
-        configurarBarra(binding.seekDias, binding.tvDiasViaje, R.string.planificador_dias)
-        configurarBarra(
-            binding.seekViajeros,
-            binding.tvViajerosViaje,
-            R.string.planificador_viajeros
-        )
-
-        binding.btnCalcular.setOnClickListener {
-            calcularPresupuesto(nombre, region)
-        }
+        initUI()
+        initListeners()
     }
 
-    private fun configurarBarra(barra: SeekBar, texto: TextView, recurso: Int) {
-        texto.text = getString(recurso, barra.progress + 1)
+    private fun initUI() {
+        aplicarInsetsSistema(binding.root)
 
+        binding.tvTituloViaje.text = getString(R.string.planificador_titulo, nombrePais)
+        binding.tvRegionViaje.text = getString(
+            R.string.planificador_region,
+            regionPais.ifBlank { getString(R.string.detalle_sin_datos) },
+            String.format(idiomaFormato, "%.1f", PresupuestoViaje.multiplicador(regionPais))
+        )
+
+        binding.tvValorDias.text = (binding.seekDias.progress + 1).toString()
+        binding.tvValorViajeros.text = (binding.seekViajeros.progress + 1).toString()
+    }
+
+    private fun initListeners() {
+        configurarBarraNavegacion(binding.barraNavegacion)
+
+        configurarBarra(binding.seekDias, binding.tvValorDias)
+        configurarBarra(binding.seekViajeros, binding.tvValorViajeros)
+
+        binding.btnCalcular.setOnClickListener { calcularPresupuesto() }
+    }
+
+    private fun configurarBarra(barra: SeekBar, textoValor: TextView) {
         barra.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(barra: SeekBar, progreso: Int, desdeUsuario: Boolean) {
-                texto.text = getString(recurso, progreso + 1)
+            override fun onProgressChanged(seekBar: SeekBar, progreso: Int, desdeUsuario: Boolean) {
+                textoValor.text = (progreso + 1).toString()
             }
 
-            override fun onStartTrackingTouch(barra: SeekBar) = Unit
-
-            override fun onStopTrackingTouch(barra: SeekBar) = Unit
+            override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
+            override fun onStopTrackingTouch(seekBar: SeekBar) = Unit
         })
     }
 
-    private fun calcularPresupuesto(nombre: String, region: String) {
+    private fun calcularPresupuesto() {
         val estilo = when (binding.rgEstilo.checkedRadioButtonId) {
             R.id.rbMochilero -> EstiloViaje.MOCHILERO
             R.id.rbLujo -> EstiloViaje.LUJO
@@ -82,7 +79,7 @@ class PlanificadorActivity : AppCompatActivity() {
         }
 
         val presupuesto = PresupuestoViaje(
-            region = region,
+            region = regionPais,
             dias = binding.seekDias.progress + 1,
             viajeros = binding.seekViajeros.progress + 1,
             estilo = estilo,
@@ -90,7 +87,7 @@ class PlanificadorActivity : AppCompatActivity() {
         )
 
         val intent = Intent(this, ResultadoViajeActivity::class.java)
-            .putExtra(EXTRA_NOMBRE, nombre)
+            .putExtra(EXTRA_NOMBRE, nombrePais)
             .putExtra(EXTRA_REGION, presupuesto.region)
             .putExtra(ResultadoViajeActivity.EXTRA_TOTAL, presupuesto.total)
             .putExtra(ResultadoViajeActivity.EXTRA_DIAS, presupuesto.dias)

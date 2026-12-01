@@ -2,14 +2,14 @@ package com.dam.pasaporteapp.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.dam.pasaporteapp.R
 import com.dam.pasaporteapp.database.PaisVisitado
-import com.dam.pasaporteapp.databinding.ItemPaisBinding
-import androidx.core.view.isVisible
+import com.dam.pasaporteapp.databinding.ItemPasaporteBinding
+import com.dam.pasaporteapp.network.FlagLoader
 
 class PasaporteAdapter(
     private val onPaisClick: (PaisVisitado) -> Unit,
@@ -18,14 +18,11 @@ class PasaporteAdapter(
 ) : ListAdapter<PaisVisitado, PasaporteAdapter.VisitadoViewHolder>(DIFERENCIAS) {
 
     class VisitadoViewHolder(
-        val binding: ItemPaisBinding
+        val binding: ItemPasaporteBinding
     ) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): VisitadoViewHolder {
-        val binding = ItemPaisBinding.inflate(
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VisitadoViewHolder {
+        val binding = ItemPasaporteBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
             false
@@ -36,48 +33,36 @@ class PasaporteAdapter(
     override fun onBindViewHolder(holder: VisitadoViewHolder, position: Int) {
         val pais = getItem(position)
         val binding = holder.binding
+        val context = binding.root.context
 
-        binding.tvNombrePais.text = pais.name
-        binding.tvCapital.text = pais.capital.ifBlank {
-            binding.root.context.getString(R.string.no_capital)
+        val capital = pais.capital.ifBlank { context.getString(R.string.no_capital) }
+        binding.tvNombrePasaporte.text = pais.name
+        binding.tvCapitalRegion.text =
+            context.getString(R.string.pasaporte_capital_region, capital, pais.region)
+
+        val tieneNota = pais.note.isNotBlank()
+        binding.tvNotaPasaporte.text = if (tieneNota) {
+            pais.note
+        } else {
+            context.getString(R.string.pasaporte_sin_nota)
         }
-        binding.tvRegion.text = pais.region
-        binding.ivVisitado.setImageResource(android.R.drawable.star_big_on)
+        val colorNota = if (tieneNota) R.color.texto_principal else R.color.texto_secundario
+        binding.tvNotaPasaporte.setTextColor(ContextCompat.getColor(context, colorNota))
 
-        binding.accionesPasaporte.isVisible = true
-        binding.tvNotaPasaporte.text = pais.note.ifBlank {
-            binding.root.context.getString(R.string.pasaporte_sin_nota)
-        }
+        FlagLoader.cargarBandera(binding.ivBanderaPasaporte, pais.flagUrl)
 
-        binding.btnEditarNota.setOnClickListener {
-            onEditarNota(pais)
-        }
-
-        binding.btnQuitarPais.setOnClickListener {
-            onQuitarPais(pais)
-        }
-
-        Glide.with(binding.ivBandera)
-            .load(pais.flagUrl.takeIf { it.isNotBlank() })
-            .placeholder(R.drawable.ic_quiz)
-            .fallback(R.drawable.ic_quiz)
-            .error(R.drawable.ic_quiz)
-            .into(binding.ivBandera)
-
-        binding.root.setOnClickListener {
-            onPaisClick(pais)
-        }
+        binding.root.setOnClickListener { onPaisClick(pais) }
+        binding.btnEditarNota.setOnClickListener { onEditarNota(pais) }
+        binding.btnQuitarPais.setOnClickListener { onQuitarPais(pais) }
     }
 
     companion object {
         private val DIFERENCIAS = object : DiffUtil.ItemCallback<PaisVisitado>() {
-            override fun areItemsTheSame(anterior: PaisVisitado, nuevo: PaisVisitado): Boolean {
-                return anterior.code == nuevo.code
-            }
+            override fun areItemsTheSame(anterior: PaisVisitado, nuevo: PaisVisitado): Boolean =
+                anterior.code == nuevo.code
 
-            override fun areContentsTheSame(anterior: PaisVisitado, nuevo: PaisVisitado): Boolean {
-                return anterior == nuevo
-            }
+            override fun areContentsTheSame(anterior: PaisVisitado, nuevo: PaisVisitado): Boolean =
+                anterior == nuevo
         }
     }
 }

@@ -1,30 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
     android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="@string/nav_pasaporte"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+    <include
+        android:id="@+id/barraNavegacion"
+        layout="@layout/barra_navegacion" />
 
-    <TextView
-        android:id="@+id/tvResumenPasaporte"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:textSize="18sp" />
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="@color/primario_contenedor"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/primario"
+        app:strokeWidth="1dp">
+
+        <TextView
+            android:id="@+id/tvResumenPasaporte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textColor="@color/sobre_primario_contenedor"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Has visitado 3 países" />
+
+    </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/tvPasaporteVacio"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:padding="32dp"
         android:text="@string/pasaporte_vacio"
+        android:textColor="@color/texto_secundario"
+        android:textSize="16sp"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -33,6 +53,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:padding="8dp" />
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp" />
 
 </LinearLayout>

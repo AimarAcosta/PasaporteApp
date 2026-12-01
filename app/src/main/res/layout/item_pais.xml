@@ -1,93 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="3dp">
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/fondo_tarjeta"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/borde_tarjeta"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp">
+        android:orientation="vertical">
 
         <ImageView
             android:id="@+id/ivBandera"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="104dp"
+            android:background="@color/fondo_bandera"
             android:contentDescription="@string/descripcion_bandera"
+            android:padding="6dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_quiz" />
-
-        <TextView
-            android:id="@+id/tvNombrePais"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvCapital"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/tvRegion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="14sp" />
-
-        <ImageView
-            android:id="@+id/ivVisitado"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="8dp"
-            android:contentDescription="@string/descripcion_visitado"
-            android:src="@drawable/ic_passport"
-            app:tint="?attr/colorOnSurface" />
+            tools:src="@drawable/ic_flag_placeholder" />
 
         <LinearLayout
-            android:id="@+id/accionesPasaporte"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:orientation="vertical"
-            android:visibility="gone">
+            android:padding="12dp">
 
             <TextView
-                android:id="@+id/tvNotaPasaporte"
+                android:id="@+id/tvNombrePais"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="16sp" />
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/texto_principal"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Costa Rica" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="end"
+                android:layout_marginTop="4dp"
+                android:gravity="bottom"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btnEditarNota"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/pasaporte_editar_nota" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/btnQuitarPais"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/pasaporte_quitar_pais" />
+                    <TextView
+                        android:id="@+id/tvCapital"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="13sp"
+                        tools:text="San José" />
+
+                    <TextView
+                        android:id="@+id/tvRegion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="12sp"
+                        tools:text="Americas" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/ivVisitado"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/estado_pais_no_visitado"
+                    android:src="@drawable/ic_bookmark_border"
+                    app:tint="@color/visita_icono_no_guardado" />
 
             </LinearLayout>
+
         </LinearLayout>
+
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

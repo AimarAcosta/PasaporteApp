@@ -4,71 +4,80 @@ import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
+import androidx.lifecycle.viewModelScope
 import com.dam.pasaporteapp.R
 import com.dam.pasaporteapp.databinding.ActivityQuizBinding
-import com.dam.pasaporteapp.model.Pais
+import com.dam.pasaporteapp.network.FlagLoader
+import com.dam.pasaporteapp.preferences.PreferenciasPasaporte
 import com.dam.pasaporteapp.repository.CountryRepository
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
-import android.widget.Toast
-import com.dam.pasaporteapp.settings.PreferenciasPasaporte
 import java.io.IOException
 
 class QuizActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityQuizBinding
-    private val countryRepository by lazy { CountryRepository(applicationContext) }
-
-    private val preferencias by lazy { PreferenciasPasaporte(applicationContext) }
     private lateinit var botones: List<Button>
-    private var paisesDisponibles: List<Pais> = emptyList()
-    private var paisesPartida: List<Pais> = emptyList()
-    private var indicePregunta = 0
-    private var aciertos = 0
-    private var respondida = false
+    private lateinit var partida: QuizViewModel
+
+    private val countryRepository by lazy { CountryRepository(applicationContext) }
+    private val preferencias by lazy { PreferenciasPasaporte(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityQuizBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        partida = ViewModelProvider(this)[QuizViewModel::class.java]
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { vista, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            vista.setPadding(barras.left, barras.top, barras.right, barras.bottom)
-            insets
+        initUI()
+        initListeners()
+
+        when {
+            partida.partidaTerminada -> mostrarResultado()
+            partida.paisesPartida.isNotEmpty() -> mostrarPregunta()
+            else -> cargarPaises()
         }
+    }
 
+    private fun initUI() {
+        aplicarInsetsSistema(binding.root)
         botones = listOf(
             binding.btnOpcion1,
             binding.btnOpcion2,
             binding.btnOpcion3,
             binding.btnOpcion4
         )
+    }
+
+    private fun initListeners() {
+        configurarBarraNavegacion(binding.barraNavegacion, R.id.btnQuiz)
 
         binding.btnSiguienteQuiz.setOnClickListener {
-            if (respondida) avanzar()
+            if (partida.posicionElegida != null) avanzar()
         }
 
         binding.btnRepetirQuiz.setOnClickListener {
             iniciarPartida()
         }
-
-        cargarPaises()
     }
 
     private fun cargarPaises() {
+        binding.progressQuiz.isVisible = true
+        binding.tvErrorQuiz.isVisible = false
+
         lifecycleScope.launch {
             try {
-                paisesDisponibles = countryRepository.getQuizCountries()
+                partida.paisesDisponibles = countryRepository.getQuizCountries()
 
-                if (paisesDisponibles.size < TOTAL_PREGUNTAS) {
+                if (partida.paisesDisponibles.size < TOTAL_PREGUNTAS) {
                     mostrarError(R.string.quiz_pocos_paises)
                     return@launch
                 }
@@ -86,120 +95,129 @@ class QuizActivity : AppCompatActivity() {
     }
 
     private fun iniciarPartida() {
-        paisesPartida = paisesDisponibles.shuffled().take(TOTAL_PREGUNTAS)
-        indicePregunta = 0
-        aciertos = 0
+        partida.paisesPartida = partida.paisesDisponibles.shuffled().take(TOTAL_PREGUNTAS)
+        partida.indicePregunta = 0
+        partida.aciertos = 0
+        partida.partidaTerminada = false
+        partida.guardadoRecord = null
+        partida.avisoRecordMostrado = false
 
-        binding.resultadoQuiz.isVisible = false
-        binding.contenidoQuiz.isVisible = true
+        prepararPregunta()
+    }
+
+    private fun prepararPregunta() {
+        val correcto = partida.paisesPartida[partida.indicePregunta]
+        val incorrectos = partida.paisesDisponibles
+            .filter { it.codigo != correcto.codigo }
+            .shuffled()
+            .take(3)
+
+        partida.opciones = (incorrectos + correcto).shuffled()
+        partida.posicionElegida = null
         mostrarPregunta()
     }
 
     private fun mostrarPregunta() {
-        respondida = false
-        binding.btnSiguienteQuiz.isEnabled = false
-        binding.tvRespuestaQuiz.text = ""
+        binding.progressQuiz.isVisible = false
+        binding.resultadoQuiz.isVisible = false
+        binding.contenidoQuiz.isVisible = true
 
         binding.tvProgresoQuiz.text = getString(
             R.string.quiz_progreso,
-            indicePregunta + 1,
+            partida.indicePregunta + 1,
             TOTAL_PREGUNTAS
         )
-        actualizarMarcador()
 
-        val correcto = paisesPartida[indicePregunta]
-        val incorrectos = paisesDisponibles
-            .filter { it.codigo != correcto.codigo }
-            .shuffled()
-            .take(3)
-        val opciones = (incorrectos + correcto).shuffled()
+        val correcto = partida.paisesPartida[partida.indicePregunta]
+        FlagLoader.cargarBandera(binding.ivBanderaQuiz, correcto.urlBandera)
 
-        Glide.with(this)
-            .load(correcto.urlBandera)
-            .placeholder(R.drawable.ic_quiz)
-            .error(R.drawable.ic_quiz)
-            .into(binding.ivBanderaQuiz)
-
-        botones.zip(opciones).forEachIndexed { posicion, (boton, opcion) ->
+        botones.zip(partida.opciones).forEachIndexed { posicion, (boton, opcion) ->
             boton.text = opcion.nombre
-            boton.isEnabled = true
-            boton.backgroundTintList = ColorStateList.valueOf(getColor(R.color.quiz_opcion_fondo))
-            boton.setTextColor(getColor(R.color.quiz_opcion_texto))
-
-            boton.setOnClickListener {
-                comprobarRespuesta(posicion, opciones, correcto)
-            }
+            boton.setOnClickListener { comprobarRespuesta(posicion) }
         }
+
+        mostrarEstadoRespuesta()
     }
 
-    private fun comprobarRespuesta(
-        posicionElegida: Int,
-        opciones: List<Pais>,
-        correcto: Pais
-    ) {
-        if (respondida) return
-        respondida = true
+    private fun comprobarRespuesta(posicion: Int) {
+        if (partida.posicionElegida != null) return
 
-        val acierto = opciones[posicionElegida].codigo == correcto.codigo
-        if (acierto) aciertos++
+        partida.posicionElegida = posicion
+        val correcto = partida.paisesPartida[partida.indicePregunta]
+        if (partida.opciones[posicion].codigo == correcto.codigo) {
+            partida.aciertos++
+        }
 
-        botones.zip(opciones).forEachIndexed { posicion, (boton, opcion) ->
-            boton.isEnabled = false
+        mostrarEstadoRespuesta()
+    }
+
+    private fun mostrarEstadoRespuesta() {
+        val elegida = partida.posicionElegida
+        val correcto = partida.paisesPartida[partida.indicePregunta]
+
+        botones.zip(partida.opciones).forEachIndexed { posicion, (boton, opcion) ->
+            boton.isEnabled = elegida == null
 
             val colorFondo = when {
+                elegida == null -> R.color.quiz_opcion_fondo
                 opcion.codigo == correcto.codigo -> R.color.quiz_respuesta_correcta
-                posicion == posicionElegida -> R.color.quiz_respuesta_incorrecta
+                posicion == elegida -> R.color.quiz_respuesta_incorrecta
                 else -> R.color.quiz_opcion_fondo
             }
 
             val colorTexto = if (colorFondo == R.color.quiz_opcion_fondo) {
                 R.color.quiz_opcion_texto
             } else {
-                R.color.resultado_texto
+                R.color.quiz_respuesta_texto
             }
 
-            boton.backgroundTintList = ColorStateList.valueOf(getColor(colorFondo))
-            boton.setTextColor(getColor(colorTexto))
+            boton.backgroundTintList =
+                ColorStateList.valueOf(ContextCompat.getColor(this, colorFondo))
+            boton.setTextColor(ContextCompat.getColor(this, colorTexto))
         }
 
-        binding.tvRespuestaQuiz.text = if (acierto) {
-            getString(R.string.quiz_acierto)
-        } else {
-            getString(R.string.quiz_fallo, correcto.nombre)
+        binding.tvRespuestaQuiz.text = when {
+            elegida == null -> ""
+            partida.opciones[elegida].codigo == correcto.codigo ->
+                getString(R.string.quiz_acierto)
+
+            else -> getString(R.string.quiz_fallo, correcto.nombre)
         }
 
-        actualizarMarcador()
-        binding.btnSiguienteQuiz.isEnabled = true
-    }
-
-    private fun actualizarMarcador() {
-        binding.tvAciertosQuiz.text = getString(R.string.quiz_aciertos, aciertos)
+        binding.tvAciertosQuiz.text = getString(R.string.quiz_aciertos, partida.aciertos)
+        binding.btnSiguienteQuiz.isEnabled = elegida != null
     }
 
     private fun avanzar() {
-        if (indicePregunta == paisesPartida.lastIndex) {
+        if (partida.indicePregunta == partida.paisesPartida.lastIndex) {
+            partida.partidaTerminada = true
             mostrarResultado()
         } else {
-            indicePregunta++
-            mostrarPregunta()
+            partida.indicePregunta++
+            prepararPregunta()
         }
     }
 
     private fun mostrarResultado() {
+        binding.progressQuiz.isVisible = false
         binding.contenidoQuiz.isVisible = false
         binding.tvResultadoQuiz.text = getString(
             R.string.quiz_resultado,
-            aciertos,
+            partida.aciertos,
             TOTAL_PREGUNTAS
         )
         binding.tvRecordQuiz.isVisible = false
         binding.btnRepetirQuiz.isEnabled = false
         binding.resultadoQuiz.isVisible = true
 
+        val puntuacion = partida.aciertos
+        val guardado = partida.guardadoRecord ?: partida.viewModelScope.async {
+            preferencias.registrarPuntuacion(puntuacion)
+        }.also { partida.guardadoRecord = it }
+
         lifecycleScope.launch {
             try {
-                val (record, nuevoRecord) = preferencias.registrarPuntuacion(aciertos)
-
+                val (record, nuevoRecord) = guardado.await()
                 binding.tvRecordQuiz.text = getString(
                     R.string.quiz_record,
                     record,
@@ -207,7 +225,8 @@ class QuizActivity : AppCompatActivity() {
                 )
                 binding.tvRecordQuiz.isVisible = true
 
-                if (nuevoRecord) {
+                if (nuevoRecord && !partida.avisoRecordMostrado) {
+                    partida.avisoRecordMostrado = true
                     Toast.makeText(
                         this@QuizActivity,
                         R.string.quiz_nuevo_record,
@@ -227,6 +246,7 @@ class QuizActivity : AppCompatActivity() {
     private fun mostrarError(mensaje: Int) {
         binding.tvErrorQuiz.setText(mensaje)
         binding.tvErrorQuiz.isVisible = true
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }
 
     companion object {

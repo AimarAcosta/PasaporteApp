@@ -1,112 +1,110 @@
 <resources>
     <string name="app_name">PasaporteApp</string>
-    <string name="titulo_lista_paises">Explorar países</string>
     <string name="nav_inicio">Inicio</string>
     <string name="nav_pasaporte">Mi pasaporte</string>
     <string name="nav_quiz">Quiz de banderas</string>
     <string name="nav_ajustes">Ajustes</string>
 
-    <string name="buscar_pais">Buscar país</string>
-
+    <string name="buscar_pais">Buscar país…</string>
     <string name="region_todas">Todas</string>
     <string name="region_africa">Africa</string>
     <string name="region_americas">Americas</string>
     <string name="region_asia">Asia</string>
     <string name="region_europe">Europe</string>
     <string name="region_oceania">Oceania</string>
-
     <string name="descripcion_bandera">Bandera del país</string>
-    <string name="descripcion_visitado">Estado en el pasaporte</string>
-
     <string name="no_capital">Sin capital</string>
     <string name="error_loading_countries">Error al cargar los países. Revisa tu conexión.</string>
-
     <string name="sin_resultados_paises">No hay países que coincidan con la búsqueda y la región.</string>
-
-    <string name="titulo_detalle_pais">Detalle del país</string>
-    <string name="detalle_codigo_pais">Código del país: %1$s</string>
+    <string name="estado_pais_visitado">País visitado</string>
+    <string name="estado_pais_no_visitado">País no visitado</string>
 
     <string name="detalle_sin_datos">Sin datos</string>
-    <string name="detalle_capital">Capital: %1$s</string>
-    <string name="detalle_region">Región: %1$s</string>
-    <string name="detalle_subregion">Subregión: %1$s</string>
-    <string name="detalle_poblacion">Población: %1$s</string>
-    <string name="detalle_superficie">Superficie: %1$s</string>
-    <string name="detalle_idiomas">Idiomas: %1$s</string>
-    <string name="detalle_monedas">Monedas: %1$s</string>
+    <string name="etiqueta_capital">Capital</string>
+    <string name="etiqueta_region">Región</string>
+    <string name="etiqueta_subregion">Subregión</string>
+    <string name="etiqueta_poblacion">Población</string>
+    <string name="etiqueta_superficie">Superficie</string>
+    <string name="etiqueta_idiomas">Idiomas</string>
+    <string name="etiqueta_monedas">Monedas</string>
     <string name="detalle_habitantes">%1$s hab.</string>
     <string name="detalle_km2">%1$s km²</string>
     <string name="detalle_moneda_con_simbolo">%1$s (%2$s)</string>
     <string name="error_cargar_detalle">No se ha podido cargar el país. Comprueba la conexión.</string>
-
     <string name="marcar_visitado">Añadir al pasaporte</string>
     <string name="desmarcar_visitado">Quitar del pasaporte</string>
     <string name="pais_guardado">País añadido al pasaporte</string>
     <string name="pais_eliminado">País quitado del pasaporte</string>
     <string name="error_cambiar_visita">No se ha podido actualizar el pasaporte.</string>
 
-    <string name="pasaporte_vacio">Todavía no has añadido ningún país al pasaporte.</string>
-
+    <string name="pasaporte_vacio">Todavía no has añadido ningún país al pasaporte. Explora la lista y marca los que hayas visitado.</string>
     <plurals name="pasaporte_resumen">
         <item quantity="one">Has visitado %d país</item>
         <item quantity="other">Has visitado %d países</item>
     </plurals>
-
+    <string name="pasaporte_capital_region">%1$s · %2$s</string>
     <string name="pasaporte_sin_nota">Sin nota</string>
     <string name="pasaporte_editar_nota">Editar nota</string>
-    <string name="pasaporte_quitar_pais">Quitar</string>
-    <string name="pasaporte_nota_hint">Escribe una nota del viaje</string>
+    <string name="pasaporte_quitar_pais">Quitar del pasaporte</string>
+    <string name="pasaporte_nota_hint">Escribe una nota del viaje…</string>
     <string name="pasaporte_guardar_nota">Guardar</string>
     <string name="pasaporte_cancelar_nota">Cancelar</string>
 
-    <string name="estado_pais_visitado">En el pasaporte</string>
-    <string name="estado_pais_no_visitado">Fuera del pasaporte</string>
-
     <string name="planificar_viaje">Planificar viaje</string>
     <string name="planificador_titulo">Viaje a %1$s</string>
-    <string name="planificador_region">Región: %1$s · Multiplicador ×%2$s</string>
-    <string name="planificador_dias">Días: %1$d</string>
-    <string name="planificador_viajeros">Viajeros: %1$d</string>
-    <string name="planificador_mochilero">Mochilero · 50 € por persona y día</string>
-    <string name="planificador_estandar">Estándar · 100 € por persona y día</string>
-    <string name="planificador_lujo">Lujo · 250 € por persona y día</string>
-    <string name="planificador_seguro">Seguro de viaje · 5 € por persona y día</string>
+    <string name="planificador_region">%1$s · precio ×%2$s</string>
+    <string name="planificador_etiqueta_dias">Días</string>
+    <string name="planificador_etiqueta_viajeros">Viajeros</string>
+    <string name="planificador_etiqueta_estilo">Estilo de viaje</string>
+    <string name="planificador_mochilero">Mochilero · 50 € por día</string>
+    <string name="planificador_estandar">Estándar · 100 € por día</string>
+    <string name="planificador_lujo">Lujo · 250 € por día</string>
+    <string name="planificador_seguro">Seguro de viaje (+5 € por día)</string>
     <string name="planificador_calcular">Calcular</string>
-    <string name="planificador_total">Presupuesto: %1$s €</string>
+    <string name="planificador_total">%1$s €</string>
 
+    <string name="resultado_desglose_titulo">Desglose</string>
     <string name="resultado_economico">Escapada económica</string>
     <string name="resultado_moderado">Viaje moderado</string>
     <string name="resultado_gran_viaje">Gran viaje</string>
-    <string name="resultado_estilo">Estilo: %1$s</string>
-    <string name="resultado_seguro">Seguro: %1$s</string>
-    <string name="resultado_seguro_si">Sí</string>
+    <string name="resultado_etiqueta_estilo">Estilo</string>
+    <string name="resultado_etiqueta_seguro">Seguro</string>
+    <string name="resultado_seguro_si">Sí (+5 € por día)</string>
     <string name="resultado_seguro_no">No</string>
-    <string name="resultado_mochilero">Mochilero</string>
-    <string name="resultado_estandar">Estándar</string>
-    <string name="resultado_lujo">Lujo</string>
+    <string name="resultado_mochilero">Mochilero (50 € por día)</string>
+    <string name="resultado_estandar">Estándar (100 € por día)</string>
+    <string name="resultado_lujo">Lujo (250 € por día)</string>
+    <string name="resultado_region_multiplicador">%1$s (×%2$s)</string>
     <string name="resultado_recalcular">Recalcular</string>
 
     <string name="quiz_pregunta">¿De qué país es esta bandera?</string>
     <string name="quiz_acierto">¡Correcto!</string>
-    <string name="quiz_fallo">La respuesta correcta era %1$s.</string>
+    <string name="quiz_fallo">Incorrecto. Era %1$s.</string>
     <string name="quiz_error_carga">No se han podido cargar los países del quiz. Comprueba la conexión.</string>
-    <string name="quiz_pocos_paises">Hacen falta al menos cuatro países con bandera para jugar.</string>
-
+    <string name="quiz_pocos_paises">Hacen falta al menos diez países con bandera para jugar.</string>
     <string name="quiz_progreso">Pregunta %1$d de %2$d</string>
     <string name="quiz_aciertos">Aciertos: %1$d</string>
     <string name="quiz_siguiente">Siguiente</string>
     <string name="quiz_resultado">Has acertado %1$d de %2$d</string>
     <string name="quiz_repetir">Jugar otra vez</string>
-
     <string name="quiz_record">Mejor puntuación: %1$d de %2$d</string>
     <string name="quiz_nuevo_record">¡Nuevo récord!</string>
     <string name="quiz_error_record">No se ha podido guardar o leer el récord.</string>
 
+    <string name="ajustes_seccion_apariencia">Apariencia y lista</string>
+    <string name="ajustes_seccion_quiz">Récord del quiz</string>
+    <string name="ajustes_seccion_pasaporte">Mi pasaporte</string>
     <string name="ajustes_modo_oscuro">Modo oscuro</string>
     <string name="ajustes_columnas">Columnas de la lista</string>
     <string name="ajustes_columnas_valor">Columnas de la lista: %1$d</string>
+    <string name="ajustes_visitados">Países visitados: %1$d</string>
     <string name="ajustes_error_guardar">No se han podido guardar los ajustes.</string>
-
-
-
+    <string name="ajustes_borrar_record">Borrar récord</string>
+    <string name="ajustes_vaciar_pasaporte">Vaciar pasaporte</string>
+    <string name="ajustes_confirmar_borrar_record">¿Poner a cero la mejor puntuación del quiz?</string>
+    <string name="ajustes_confirmar_vaciar_pasaporte">¿Borrar todos los países visitados y sus notas?</string>
+    <string name="ajustes_record_borrado">Récord borrado</string>
+    <string name="ajustes_pasaporte_vaciado">Pasaporte vaciado</string>
+    <string name="ajustes_error_borrar">No se han podido borrar los datos.</string>
+    <string name="ajustes_aceptar">Aceptar</string>
 </resources>

@@ -28,4 +28,7 @@ interface PaisVisitadoDao {
 
     @Query("SELECT code FROM visited_country_table")
     fun observarCodigosVisitados(): Flow<List<String>>
+
+    @Query("DELETE FROM visited_country_table")
+    suspend fun vaciarPasaporte()
 }

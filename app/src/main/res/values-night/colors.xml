@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primario">#7CC4F5</color>
+    <color name="sobre_primario">#09283D</color>
+    <color name="primario_contenedor">#14405E</color>
+    <color name="sobre_primario_contenedor">#D6ECF8</color>
+
+    <color name="fondo_pantalla">#11161D</color>
+    <color name="fondo_tarjeta">#1B232E</color>
+    <color name="borde_tarjeta">#2B3645</color>
+    <color name="texto_principal">#F1F5F9</color>
+    <color name="texto_secundario">#9AA7B8</color>
+    <color name="fondo_bandera">#232D3B</color>
+
+    <color name="visita_icono_guardado">#7CC4F5</color>
+    <color name="visita_fondo_guardado">#14405E</color>
+    <color name="visita_icono_no_guardado">#9AA7B8</color>
+    <color name="visita_fondo_no_guardado">#263140</color>
+
+    <color name="resultado_fondo_economico">#1E4B33</color>
+    <color name="resultado_fondo_moderado">#664218</color>
+    <color name="resultado_fondo_gran_viaje">#6B282C</color>
+    <color name="resultado_texto">#F8FAFC</color>
+
+    <color name="quiz_respuesta_correcta">#2E7D32</color>
+    <color name="quiz_respuesta_incorrecta">#B71C1C</color>
+    <color name="quiz_opcion_fondo">#1E4E6E</color>
+    <color name="quiz_opcion_texto">#F8FAFC</color>
+    <color name="quiz_respuesta_texto">#FFFFFF</color>
+
+    <color name="accion_peligro">#EF5350</color>
+</resources>

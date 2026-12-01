@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/fondo_tarjeta"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -9,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/pasaporte_editar_nota"
+        android:textColor="@color/texto_principal"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -16,26 +18,28 @@
         android:id="@+id/etNotaPasaporte"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:gravity="top|start"
         android:hint="@string/pasaporte_nota_hint"
         android:inputType="textCapSentences|textMultiLine"
-        android:minLines="3" />
+        android:minLines="3"
+        android:textColor="@color/texto_principal" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:gravity="end"
         android:orientation="horizontal">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelarNota"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/pasaporte_cancelar_nota" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGuardarNota"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

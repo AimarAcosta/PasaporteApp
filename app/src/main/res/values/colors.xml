@@ -3,19 +3,33 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="visita_icono_guardado">#694500</color>
-    <color name="visita_fondo_guardado">#FFE08A</color>
-    <color name="visita_icono_no_guardado">#434B57</color>
-    <color name="visita_fondo_no_guardado">#E8EBF0</color>
+    <color name="primario">#1B5E8A</color>
+    <color name="sobre_primario">#FFFFFF</color>
+    <color name="primario_contenedor">#D6ECF8</color>
+    <color name="sobre_primario_contenedor">#0A3552</color>
 
-    <color name="resultado_fondo_economico">#CDEFD6</color>
-    <color name="resultado_fondo_moderado">#FFDCAD</color>
-    <color name="resultado_fondo_gran_viaje">#FFC9C6</color>
-    <color name="resultado_texto">#202124</color>
+    <color name="fondo_pantalla">#F6F8FB</color>
+    <color name="fondo_tarjeta">#FFFFFF</color>
+    <color name="borde_tarjeta">#E1E7EF</color>
+    <color name="texto_principal">#18222F</color>
+    <color name="texto_secundario">#5B6777</color>
+    <color name="fondo_bandera">#EEF2F6</color>
 
-    <color name="quiz_respuesta_correcta">#CDEFD6</color>
-    <color name="quiz_respuesta_incorrecta">#FFC9C6</color>
+    <color name="visita_icono_guardado">#1B5E8A</color>
+    <color name="visita_fondo_guardado">#D6ECF8</color>
+    <color name="visita_icono_no_guardado">#64748B</color>
+    <color name="visita_fondo_no_guardado">#E8EDF3</color>
 
-    <color name="quiz_opcion_fondo">#24536A</color>
+    <color name="resultado_fondo_economico">#D4F3DF</color>
+    <color name="resultado_fondo_moderado">#FFE4BE</color>
+    <color name="resultado_fondo_gran_viaje">#FFD6D4</color>
+    <color name="resultado_texto">#18222F</color>
+
+    <color name="quiz_respuesta_correcta">#2E7D32</color>
+    <color name="quiz_respuesta_incorrecta">#C62828</color>
+    <color name="quiz_opcion_fondo">#1B5E8A</color>
     <color name="quiz_opcion_texto">#FFFFFF</color>
+    <color name="quiz_respuesta_texto">#FFFFFF</color>
+
+    <color name="accion_peligro">#C62828</color>
 </resources>

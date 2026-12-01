@@ -1,10 +1,13 @@
 package com.dam.pasaporteapp.ui
 
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -12,21 +15,18 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dam.pasaporteapp.R
 import com.dam.pasaporteapp.adapter.PasaporteAdapter
+import com.dam.pasaporteapp.database.PaisVisitado
 import com.dam.pasaporteapp.databinding.ActivityPasaporteBinding
 import com.dam.pasaporteapp.repository.CountryRepository
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.launch
-import android.app.Dialog
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Toast
-import com.dam.pasaporteapp.database.PaisVisitado
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 class PasaporteActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityPasaporteBinding
+    private lateinit var pasaporteAdapter: PasaporteAdapter
+    private var dialogoActivo: Dialog? = null
+
     private val countryRepository by lazy { CountryRepository(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,17 +35,24 @@ class PasaporteActivity : AppCompatActivity() {
         binding = ActivityPasaporteBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { vista, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            vista.setPadding(barras.left, barras.top, barras.right, barras.bottom)
-            insets
-        }
+        initUI()
+        initListeners()
+        observarPasaporte()
+    }
 
-        val pasaporteAdapter = PasaporteAdapter(
+    override fun onDestroy() {
+        dialogoActivo?.dismiss()
+        dialogoActivo = null
+        super.onDestroy()
+    }
+
+    private fun initUI() {
+        aplicarInsetsSistema(binding.root)
+
+        pasaporteAdapter = PasaporteAdapter(
             onPaisClick = { pais ->
                 val intent = Intent(this, DetallePaisActivity::class.java)
                     .putExtra(DetallePaisActivity.EXTRA_CODE, pais.code)
-
                 startActivity(intent)
             },
             onEditarNota = ::editarNota,
@@ -54,7 +61,13 @@ class PasaporteActivity : AppCompatActivity() {
 
         binding.rvVisitados.layoutManager = LinearLayoutManager(this)
         binding.rvVisitados.adapter = pasaporteAdapter
+    }
 
+    private fun initListeners() {
+        configurarBarraNavegacion(binding.barraNavegacion, R.id.btnPasaporte)
+    }
+
+    private fun observarPasaporte() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 countryRepository.observarVisitados().collect { visitados ->
@@ -74,6 +87,8 @@ class PasaporteActivity : AppCompatActivity() {
     }
 
     private fun editarNota(pais: PaisVisitado) {
+        dialogoActivo?.dismiss()
+
         val dialogo = Dialog(this)
         dialogo.setContentView(R.layout.dialog_note)
 
@@ -84,9 +99,7 @@ class PasaporteActivity : AppCompatActivity() {
         campoNota.setText(pais.note)
         campoNota.setSelection(campoNota.length())
 
-        botonCancelar.setOnClickListener {
-            dialogo.dismiss()
-        }
+        botonCancelar.setOnClickListener { dialogo.dismiss() }
 
         botonGuardar.setOnClickListener {
             val nota = campoNota.text.toString()
@@ -114,6 +127,7 @@ class PasaporteActivity : AppCompatActivity() {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
+        dialogoActivo = dialogo
     }
 
     private fun quitarPais(pais: PaisVisitado) {

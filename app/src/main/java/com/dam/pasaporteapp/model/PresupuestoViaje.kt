@@ -17,19 +17,26 @@ data class PresupuestoViaje(
         get() {
             val seguroPorDia = if (conSeguro) PRECIO_SEGURO else 0
             val precioPorPersonaDia = estilo.precioPorPersonaDia + seguroPorDia
-
             return dias * viajeros * precioPorPersonaDia * multiplicador(region)
         }
 
     companion object {
-        private const val PRECIO_SEGURO = 5
+        const val PRECIO_SEGURO = 5
+        const val LIMITE_ECONOMICO = 1_000.0
+        const val LIMITE_MODERADO = 3_000.0
+
+        private const val MULT_AFRICA = 0.8
+        private const val MULT_ASIA = 0.9
+        private const val MULT_EUROPE = 1.2
+        private const val MULT_OCEANIA = 1.3
+        private const val MULT_DEFECTO = 1.0
 
         fun multiplicador(region: String): Double = when (region) {
-            "Africa" -> 0.8
-            "Asia" -> 0.9
-            "Europe" -> 1.2
-            "Oceania" -> 1.3
-            else -> 1.0
+            "Africa" -> MULT_AFRICA
+            "Asia" -> MULT_ASIA
+            "Europe" -> MULT_EUROPE
+            "Oceania" -> MULT_OCEANIA
+            else -> MULT_DEFECTO
         }
     }
 }

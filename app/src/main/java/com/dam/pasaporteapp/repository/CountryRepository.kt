@@ -1,28 +1,25 @@
 package com.dam.pasaporteapp.repository
 
-import com.dam.pasaporteapp.model.Pais
-import com.dam.pasaporteapp.network.RetrofitHelper
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import retrofit2.HttpException
-import java.io.IOException
-import com.dam.pasaporteapp.model.CountryDetailResponse
 import android.content.Context
 import androidx.room.withTransaction
 import com.dam.pasaporteapp.database.PaisVisitado
 import com.dam.pasaporteapp.database.PasaporteDatabase
+import com.dam.pasaporteapp.model.CountryDetailResponse
+import com.dam.pasaporteapp.model.Pais
+import com.dam.pasaporteapp.network.RetrofitHelper
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
+import retrofit2.HttpException
+import java.io.IOException
 
 class CountryRepository(contexto: Context) {
 
     private val baseDeDatos = PasaporteDatabase.obtenerInstancia(contexto)
     private val paisVisitadoDao = baseDeDatos.paisVisitadoDao()
 
-    private var codigosVisitados: Set<String> = emptySet()
-
     suspend fun getAllCountries(): List<Pais> = withContext(Dispatchers.IO) {
         val respuesta = RetrofitHelper.apiService.getAllCountries()
-
         if (!respuesta.isSuccessful) {
             throw HttpException(respuesta)
         }
@@ -73,7 +70,6 @@ class CountryRepository(contexto: Context) {
         pais: CountryDetailResponse
     ): Boolean = baseDeDatos.withTransaction {
         val guardado = paisVisitadoDao.buscarPorCodigo(codigo)
-
         if (guardado == null) {
             paisVisitadoDao.insertar(pais.toEntity(codigo))
             true
@@ -93,9 +89,9 @@ class CountryRepository(contexto: Context) {
         )
     }
 
-    fun observarVisitados(): Flow<List<PaisVisitado>> {
-        return paisVisitadoDao.observarVisitados()
-    }
+    fun observarVisitados(): Flow<List<PaisVisitado>> = paisVisitadoDao.observarVisitados()
+
+    fun observarCodigosVisitados(): Flow<List<String>> = paisVisitadoDao.observarCodigosVisitados()
 
     suspend fun guardarNota(pais: PaisVisitado, nota: String) {
         paisVisitadoDao.actualizar(pais.copy(note = nota.trim()))
@@ -105,7 +101,7 @@ class CountryRepository(contexto: Context) {
         paisVisitadoDao.eliminar(pais)
     }
 
-    fun observarCodigosVisitados(): Flow<List<String>> {
-        return paisVisitadoDao.observarCodigosVisitados()
+    suspend fun vaciarPasaporte() {
+        paisVisitadoDao.vaciarPasaporte()
     }
 }
