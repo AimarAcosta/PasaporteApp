@@ -1,24 +1,36 @@
 # PasaporteApp
 
-Aplicación Android desarrollada en Kotlin (DAM 2º · Módulo 0489 PMDM) para explorar los países del mundo a través de la API pública [`countries.dev`](https://countries.dev), gestionar un pasaporte personal offline con notas de viaje, calcular presupuestos y jugar a un quiz de banderas.
+App de Android hecha en Kotlin para el reto de PMDM de 2º de DAM. Sirve para ver países del mundo, llevar tu propio pasaporte con los sitios que has visitado, calcular presupuestos de viaje y jugar a un quiz de banderas.
 
-## Funcionalidades y pantallas
+Todos los datos de los países salen de la API gratuita de countries.dev y tus datos personales se guardan en el propio móvil.
 
-1. **Lista de países (`MainActivity`)**: descarga única con Retrofit y parámetro `fields`, rejilla configurable de 1 o 2 columnas, búsqueda en tiempo real combinada con chips de región sobre la lista en memoria, restauración de filtros en DataStore e icono de visitado reactivo con `Flow`.
-2. **Detalle del país (`DetallePaisActivity`)**: consulta por código mediante `@Path`, formatos localizados (`hab.`, `km²`, idiomas y monedas con símbolo), FAB reactivo para añadir/quitar del pasaporte en Room y acceso directo al planificador.
-3. **Mi pasaporte (`PasaporteActivity`)**: listado offline desde Room ordenado alfabéticamente desde el DAO, contador en singular/plural, edición de notas mediante `Dialog(this)` con `dialog_note.xml` y borrado individual.
-4. **Planificador de viaje y resultado (`PlanificadorActivity`, `ResultadoViajeActivity`)**: selector de días (1–30), viajeros (1–6), estilo de viaje y seguro; cálculo con multiplicador por región y constantes en `companion object`; tarjeta de resultado coloreada por categoría y retorno con `finish()` conservando valores.
-5. **Quiz de banderas (`QuizActivity`, `QuizViewModel`)**: descarga única de países independientes, 10 preguntas aleatorias sin repetición, feedback visual inmediato, persistencia de mejor puntuación en DataStore y conservación de partida ante rotaciones.
-6. **Ajustes (`AjustesActivity`, `PasaporteApplication`)**: lectura inicial con `first()` antes de activar listeners, modo oscuro inmediato y aplicado al arrancar desde `Application` (`values-night`), selector de columnas, contadores en vivo y acciones de borrado con confirmación (`dialog_confirm.xml`).
+## Qué incluye la app
 
-## Arquitectura del proyecto
+- **Lista de países**: carga todos los países al abrir la app y los enseña en rejilla de 1 o 2 columnas. Puedes buscar por nombre y filtrar por región a la vez, se acuerda de tu última búsqueda y marca qué países tienes guardados.
+- **Detalle del país**: muestra la bandera y la ficha completa con capital, región, subregión, población, superficie, idiomas y monedas. Desde aquí puedes marcar el país como visitado o abrir el planificador.
+- **Mi pasaporte**: lista tus países visitados ordenados alfabéticamente y funciona sin conexión. En cada tarjeta puedes escribir o editar una nota del viaje y borrar el país si quieres.
+- **Planificador de viaje**: eliges días, viajeros, estilo de viaje y si añades seguro. Calcula el presupuesto según la región y en la siguiente pantalla te enseña el total, la categoría con color y el desglose.
+- **Quiz de banderas**: 10 preguntas al azar con banderas de países independientes. Te marca al momento si aciertas o fallas, guarda tu mejor puntuación y puedes echar otra partida sin volver a descargar nada.
+- **Ajustes**: activa el modo oscuro, cambia las columnas de la lista, muestra tus contadores y deja borrar el récord o vaciar el pasaporte pidiendo confirmación antes.
 
-```text
-com.dam.pasaporteapp
-├── adapter/      # PaisAdapter y PasaporteAdapter (RecyclerView)
-├── database/     # PaisVisitado, PaisVisitadoDao y PasaporteDatabase (Room singleton)
-├── model/        # DTOs con @SerializedName, Pais y lógica de PresupuestoViaje
-├── network/      # CountryApiService, RetrofitHelper y FlagLoader (Glide + User-Agent)
-├── preferences/  # PreferenciasPasaporte sobre un único DataStore ("pasaporte")
-├── repository/   # CountryRepository como punto único de acceso a API y Room
-└── ui/           # Activities, ViewModels y utilidades comunes (NavigationHelper)
+Todas las pantallas llevan arriba la misma barra con acceso directo a Inicio, Mi pasaporte, Quiz y Ajustes.
+
+## Cómo está organizado el código
+
+El proyecto está dividido por paquetes dentro de `com.dam.pasaporteapp`:
+
+- `adapter`: adaptadores de las listas de países y del pasaporte.
+- `database`: entidad, DAO y base de datos local con Room.
+- `model`: modelos de la API, clase `Pais` y lógica del presupuesto.
+- `network`: configuración de Retrofit, llamadas a la API y carga de banderas.
+- `preferences`: guardado de ajustes, últimos filtros y récord del quiz con DataStore.
+- `repository`: `CountryRepository`, que centraliza las llamadas a la API y a Room.
+- `ui`: las pantallas de la app, los ViewModels y la barra de navegación común.
+
+## Qué se ha usado
+
+- Kotlin, layouts XML y ViewBinding
+- Retrofit, Gson y corrutinas
+- Room y Preferences DataStore
+- Glide para cargar las banderas
+- Material 3 con modo claro y modo oscuro
