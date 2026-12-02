@@ -77,6 +77,7 @@ class DetallePaisActivity : AppCompatActivity() {
                 viewModel.codigoCargado = codigo
                 viewModel.paisCargado = pais
 
+                // Comprobación inicial del estado de visita
                 mostrarEstadoVisitado(countryRepository.estaVisitado(codigo))
                 inicializarFicha(codigo, pais)
             } catch (error: CancellationException) {
@@ -130,6 +131,7 @@ class DetallePaisActivity : AppCompatActivity() {
     private fun observarEstadoVisitado(codigo: String) {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // Observador Flow para notar cualquier cambio en tiempo real
                 countryRepository.observarCodigosVisitados().collect { codigos ->
                     mostrarEstadoVisitado(codigo in codigos)
                 }

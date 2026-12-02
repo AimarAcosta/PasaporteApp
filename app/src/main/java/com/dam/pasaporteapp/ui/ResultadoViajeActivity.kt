@@ -63,6 +63,7 @@ class ResultadoViajeActivity : AppCompatActivity() {
     private fun initListeners() {
         configurarBarraNavegacion(binding.barraNavegacion)
 
+        // Llamamos a finish() para volver atrás sin perder los datos del planificador
         binding.btnRecalcular.setOnClickListener { finish() }
     }
 

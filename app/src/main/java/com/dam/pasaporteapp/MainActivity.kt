@@ -56,6 +56,7 @@ class MainActivity : AppCompatActivity() {
         initListeners()
         observarColumnas()
         observarVisitados()
+        // Restauramos los filtros desde DataStore antes de activar los listeners
         restaurarFiltrosInicio()
     }
 
@@ -95,6 +96,7 @@ class MainActivity : AppCompatActivity() {
     private fun observarVisitados() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // Actualizaciones reactivas con Flow
                 countryRepository.observarCodigosVisitados().collect { codigos ->
                     paisAdapter.actualizarVisitados(codigos.toSet())
                 }
@@ -161,6 +163,7 @@ class MainActivity : AppCompatActivity() {
         val busqueda = binding.searchPaises.query.toString().trim()
         val regionSeleccionada = regionesPorChip[binding.chipGroupRegiones.checkedChipId]
 
+        // Filtramos en memoria para no hacer llamadas extra a la API
         val paisesFiltrados = paises.filter { pais ->
             val coincideNombre = pais.nombre.contains(busqueda, ignoreCase = true)
             val coincideRegion = regionSeleccionada == null || pais.region == regionSeleccionada

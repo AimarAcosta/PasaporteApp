@@ -8,6 +8,8 @@ import com.dam.pasaporteapp.R
 
 object FlagLoader {
 
+    // Ponemos la cabecera User-Agent en Glide para que carguen todas las banderas
+    // y evitar el error HTTP 403 de Wikimedia
     private val cabeceras = LazyHeaders.Builder()
         .addHeader("User-Agent", "PasaporteApp/1.0 (Android)")
         .build()

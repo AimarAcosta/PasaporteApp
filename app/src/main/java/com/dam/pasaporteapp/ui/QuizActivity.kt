@@ -75,6 +75,7 @@ class QuizActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
+                // Descargamos los países una sola vez para todo el quiz
                 partida.paisesDisponibles = countryRepository.getQuizCountries()
 
                 if (partida.paisesDisponibles.size < TOTAL_PREGUNTAS) {
@@ -95,6 +96,7 @@ class QuizActivity : AppCompatActivity() {
     }
 
     private fun iniciarPartida() {
+        // Cogemos 10 países al azar sin repetir
         partida.paisesPartida = partida.paisesDisponibles.shuffled().take(TOTAL_PREGUNTAS)
         partida.indicePregunta = 0
         partida.aciertos = 0
@@ -211,6 +213,7 @@ class QuizActivity : AppCompatActivity() {
         binding.resultadoQuiz.isVisible = true
 
         val puntuacion = partida.aciertos
+        // Guardamos el high score solo si supera el récord anterior
         val guardado = partida.guardadoRecord ?: partida.viewModelScope.async {
             preferencias.registrarPuntuacion(puntuacion)
         }.also { partida.guardadoRecord = it }

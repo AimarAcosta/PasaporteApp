@@ -5,6 +5,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitHelper {
 
+    // Cliente Retrofit para las llamadas de red (países)
     private const val BASE_URL = "https://countries.dev/"
 
     private val retrofit: Retrofit by lazy {

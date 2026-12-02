@@ -15,6 +15,7 @@ data class PresupuestoViaje(
 ) {
     val total: Double
         get() {
+            // Fórmula del presupuesto usando el multiplicador de la región
             val seguroPorDia = if (conSeguro) PRECIO_SEGURO else 0
             val precioPorPersonaDia = estilo.precioPorPersonaDia + seguroPorDia
             return dias * viajeros * precioPorPersonaDia * multiplicador(region)

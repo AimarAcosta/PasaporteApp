@@ -12,6 +12,7 @@ class PasaporteApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
+        // Leemos el modo oscuro antes de cargar la primera pantalla para evitar parpadeos
         val activado = runBlocking(Dispatchers.IO) {
             PreferenciasPasaporte(this@PasaporteApplication).modoOscuro.first()
         }

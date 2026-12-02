@@ -18,6 +18,7 @@ class CountryRepository(contexto: Context) {
     private val baseDeDatos = PasaporteDatabase.obtenerInstancia(contexto)
     private val paisVisitadoDao = baseDeDatos.paisVisitadoDao()
 
+    // Descarga única de todos los países
     suspend fun getAllCountries(): List<Pais> = withContext(Dispatchers.IO) {
         val respuesta = RetrofitHelper.apiService.getAllCountries()
         if (!respuesta.isSuccessful) {
@@ -38,6 +39,7 @@ class CountryRepository(contexto: Context) {
         }.sortedBy { it.nombre.lowercase() }
     }
 
+    // Consulta de país por su código
     suspend fun getCountryByCode(codigo: String): CountryDetailResponse =
         withContext(Dispatchers.IO) {
             RetrofitHelper.apiService.getCountryByCode(codigo)
@@ -65,6 +67,7 @@ class CountryRepository(contexto: Context) {
         return paisVisitadoDao.buscarPorCodigo(codigo) != null
     }
 
+    // Usamos transacciones de Room para que la operación sea segura
     suspend fun cambiarEstadoVisita(
         codigo: String,
         pais: CountryDetailResponse
@@ -79,6 +82,7 @@ class CountryRepository(contexto: Context) {
         }
     }
 
+    // Convertimos el modelo de la API a la entidad de Room (toEntity)
     private fun CountryDetailResponse.toEntity(codigo: String): PaisVisitado {
         return PaisVisitado(
             code = codigo,

@@ -41,6 +41,7 @@ class PasaporteActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        // Cerramos los diálogos de forma segura al destruir para evitar memory leaks
         dialogoActivo?.dismiss()
         dialogoActivo = null
         super.onDestroy()
@@ -89,6 +90,7 @@ class PasaporteActivity : AppCompatActivity() {
     private fun editarNota(pais: PaisVisitado) {
         dialogoActivo?.dismiss()
 
+        // Creamos un Dialog personalizado para la nota
         val dialogo = Dialog(this)
         dialogo.setContentView(R.layout.dialog_note)
 

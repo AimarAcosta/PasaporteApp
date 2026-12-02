@@ -74,6 +74,7 @@ class AjustesActivity : AppCompatActivity() {
 
     private fun cargarPreferenciasIniciales() {
         lifecycleScope.launch {
+            // Leemos primero con first() antes de activar los listeners
             val modoOscuro = preferencias.modoOscuro.first()
             val columnas = preferencias.columnas.first()
 
@@ -157,6 +158,7 @@ class AjustesActivity : AppCompatActivity() {
     ) {
         dialogoActivo?.dismiss()
 
+        // Diálogo de confirmación para el borrado
         val dialogo = Dialog(this)
         dialogo.setContentView(R.layout.dialog_confirm)
 

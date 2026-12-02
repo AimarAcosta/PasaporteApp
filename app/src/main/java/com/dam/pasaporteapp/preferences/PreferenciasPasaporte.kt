@@ -56,6 +56,7 @@ class PreferenciasPasaporte(contexto: Context) {
 
     suspend fun registrarPuntuacion(aciertos: Int): Pair<Int, Boolean> {
         var nuevoRecord = false
+        // Guardamos el récord solo si es mayor que el anterior
         val preferencias = dataStore.edit { datos ->
             val recordAnterior = datos[RECORD_QUIZ] ?: 0
             if (aciertos > recordAnterior) {

@@ -47,6 +47,7 @@ class PlanificadorActivity : AppCompatActivity() {
             String.format(idiomaFormato, "%.1f", PresupuestoViaje.multiplicador(regionPais))
         )
 
+        // Rangos de SeekBar que no empiezan en cero (sumamos 1)
         binding.tvValorDias.text = (binding.seekDias.progress + 1).toString()
         binding.tvValorViajeros.text = (binding.seekViajeros.progress + 1).toString()
     }
@@ -63,6 +64,7 @@ class PlanificadorActivity : AppCompatActivity() {
     private fun configurarBarra(barra: SeekBar, textoValor: TextView) {
         barra.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progreso: Int, desdeUsuario: Boolean) {
+                // Rangos distintos de cero
                 textoValor.text = (progreso + 1).toString()
             }
 
